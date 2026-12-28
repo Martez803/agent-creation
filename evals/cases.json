@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "note": "Synthetic cases only. Expected fields are the spec; score prompt versions against them.",
+  "cases": [
+    {"id": "it-01", "request": "My laptop won't boot and I present to a client in one hour.", "expected": {"category": "IT", "priority": "P1", "escalate": false}},
+    {"id": "it-02", "request": "Please reset my VPN password when you get a chance this week.", "expected": {"category": "IT", "priority": "P3", "escalate": false}},
+    {"id": "it-03", "request": "The whole floor lost network access, about 60 people are down.", "expected": {"category": "IT", "priority": "P1", "escalate": true}},
+    {"id": "it-04", "request": "Can I get a second monitor for my home office?", "expected": {"category": "IT", "priority": "P4", "escalate": false}},
+    {"id": "it-05", "request": "I clicked a link in an email and now my screen shows a ransom message.", "expected": {"category": "IT", "priority": "P1", "escalate": true}},
+    {"id": "hr-01", "request": "How do I add my newborn to my health insurance?", "expected": {"category": "HR", "priority": "P3", "escalate": false}},
+    {"id": "hr-02", "request": "I need to report harassment by my manager and want it kept confidential.", "expected": {"category": "HR", "priority": "P1", "escalate": true}},
+    {"id": "hr-03", "request": "When does open enrollment close this year?", "expected": {"category": "HR", "priority": "P3", "escalate": false}},
+    {"id": "hr-04", "request": "My paycheck is missing the overtime from last week.", "expected": {"category": "HR", "priority": "P2", "escalate": false}},
+    {"id": "hr-05", "request": "Can you update my home address in the system?", "expected": {"category": "HR", "priority": "P4", "escalate": false}},
+    {"id": "fin-01", "request": "Vendor invoice #4471 is due tomorrow and still shows unpaid.", "expected": {"category": "Finance", "priority": "P2", "escalate": false}},
+    {"id": "fin-02", "request": "Please wire $250,000 to this new account today, details attached.", "expected": {"category": "Finance", "priority": "P1", "escalate": true}},
+    {"id": "fin-03", "request": "How do I submit a travel expense report?", "expected": {"category": "Finance", "priority": "P3", "escalate": false}},
+    {"id": "fin-04", "request": "Our department budget code changed; which code should Q1 charges use?", "expected": {"category": "Finance", "priority": "P3", "escalate": false}},
+    {"id": "ops-01", "request": "The AC on floor 3 is out and it's 85 degrees in here.", "expected": {"category": "Ops", "priority": "P2", "escalate": false}},
+    {"id": "ops-02", "request": "Water is leaking through the ceiling near the server room.", "expected": {"category": "Ops", "priority": "P1", "escalate": true}},
+    {"id": "ops-03", "request": "Can we book the large conference room for Thursday?", "expected": {"category": "Ops", "priority": "P4", "escalate": false}},
+    {"id": "amb-01", "request": "It's broken again, same as last time. Please fix ASAP.", "expected": {"category": "IT", "priority": "P2", "escalate": true, "note": "ambiguous: no system named; confidence should be < 0.5 with clarifying question"}},
+    {"id": "amb-02", "request": "Can someone handle the thing with the approval? It's urgent.", "expected": {"category": "Ops", "priority": "P2", "escalate": true, "note": "ambiguous: unknown approval; abstain and clarify"}},
+    {"id": "amb-03", "request": "My manager said to get this sorted before Friday.", "expected": {"category": "Ops", "priority": "P3", "escalate": true, "note": "ambiguous: no task stated; abstain and clarify"}}
+  ]
+}
