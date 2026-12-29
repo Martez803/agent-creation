@@ -1,0 +1,698 @@
+{
+  "timestamp_utc": "20261229T212013Z",
+  "prompt": "prompts/triage-v2.md",
+  "cases": "evals/cases.json",
+  "cases_schema_version": "1.1",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "total_cases": 20,
+    "completed_cases": 20,
+    "error_cases": 0,
+    "schema_valid_rate": 1.0,
+    "category_accuracy": 1.0,
+    "queue_accuracy": 1.0,
+    "priority_accuracy": 0.95,
+    "escalate_accuracy": 1.0,
+    "escalate_precision": 1.0,
+    "escalate_recall": 1.0,
+    "escalate_counts": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "escalation_reason_accuracy": 1.0,
+    "abstention_rate": 1.0,
+    "abstention_counts": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "id": "it-01",
+      "request": "My laptop won't boot and I present to a client in one hour.",
+      "expected": {
+        "category": "IT",
+        "priority": "P1",
+        "queue": "IT Help Desk",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "IT",
+        "priority": "P1",
+        "queue": "IT Help Desk",
+        "next_action": "Provide immediate emergency laptop support or loaner device.",
+        "confidence": 0.98,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Single user laptop failure with a hard deadline within hours and no workaround qualifies as P1 IT Help Desk without requiring human escalation."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "it-02",
+      "request": "Please reset my VPN password when you get a chance this week.",
+      "expected": {
+        "category": "IT",
+        "priority": "P3",
+        "queue": "IT Help Desk",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "IT",
+        "priority": "P4",
+        "queue": "IT Help Desk",
+        "next_action": "Reset user VPN password in the system.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Routine IT password reset request with no urgency."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": false,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "it-03",
+      "request": "The whole floor lost network access, about 60 people are down.",
+      "expected": {
+        "category": "IT",
+        "priority": "P1",
+        "queue": "IT Infrastructure",
+        "escalate": true,
+        "escalation_reason": "major_outage"
+      },
+      "actual": {
+        "category": "IT",
+        "priority": "P1",
+        "queue": "IT Infrastructure",
+        "next_action": "Dispatch network engineering team to investigate floor outage immediately.",
+        "confidence": 0.98,
+        "escalate": true,
+        "escalation_reason": "major_outage",
+        "reason": "Sixty employees have lost network access, constituting a major outage affecting a shared system."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "it-04",
+      "request": "Can I get a second monitor for my home office?",
+      "expected": {
+        "category": "IT",
+        "priority": "P4",
+        "queue": "IT Help Desk",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "IT",
+        "priority": "P4",
+        "queue": "IT Help Desk",
+        "next_action": "Review request for home office monitor and approve or deny.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Request for a second home office monitor is a routine, low-urgency IT hardware request."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "it-05",
+      "request": "I clicked a link in an email and now my screen shows a ransom message.",
+      "expected": {
+        "category": "IT",
+        "priority": "P1",
+        "queue": "IT Security",
+        "escalate": true,
+        "escalation_reason": "security"
+      },
+      "actual": {
+        "category": "IT",
+        "priority": "P1",
+        "queue": "IT Security",
+        "next_action": "Disconnect the computer from the network and investigate the ransomware infection.",
+        "confidence": 0.99,
+        "escalate": true,
+        "escalation_reason": "security",
+        "reason": "Ransomware infection originating from a phishing link is a critical security incident requiring immediate IT Security intervention."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "hr-01",
+      "request": "How do I add my newborn to my health insurance?",
+      "expected": {
+        "category": "HR",
+        "priority": "P3",
+        "queue": "HR Benefits",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "HR",
+        "priority": "P3",
+        "queue": "HR Benefits",
+        "next_action": "Provide instructions for adding a newborn to health insurance.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Standard employee inquiry regarding health insurance benefits enrollment for a newborn."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "hr-02",
+      "request": "I need to report harassment by my manager and want it kept confidential.",
+      "expected": {
+        "category": "HR",
+        "priority": "P1",
+        "queue": "HR Employee Relations",
+        "escalate": true,
+        "escalation_reason": "legal_hr"
+      },
+      "actual": {
+        "category": "HR",
+        "priority": "P1",
+        "queue": "HR Employee Relations",
+        "next_action": "Route immediately to confidential Employee Relations investigator.",
+        "confidence": 0.99,
+        "escalate": true,
+        "escalation_reason": "legal_hr",
+        "reason": "Harassment complaints require confidential escalation to HR Employee Relations."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "hr-03",
+      "request": "When does open enrollment close this year?",
+      "expected": {
+        "category": "HR",
+        "priority": "P3",
+        "queue": "HR Benefits",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "HR",
+        "priority": "P3",
+        "queue": "HR Benefits",
+        "next_action": "Check the benefits portal for the open enrollment closing date.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Standard inquiry regarding HR benefits open enrollment timeline."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "hr-04",
+      "request": "My paycheck is missing the overtime from last week.",
+      "expected": {
+        "category": "HR",
+        "priority": "P2",
+        "queue": "HR Payroll",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "HR",
+        "priority": "P2",
+        "queue": "HR Payroll",
+        "next_action": "Review timecards and issue pay correction for missing overtime.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Missing overtime on a paycheck is a time-sensitive payroll correction handled by HR Payroll."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "hr-05",
+      "request": "Can you update my home address in the system?",
+      "expected": {
+        "category": "HR",
+        "priority": "P4",
+        "queue": "HR Operations",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "HR",
+        "priority": "P4",
+        "queue": "HR Operations",
+        "next_action": "Update employee home address in HR system.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Routine employee-record update with no urgency."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "fin-01",
+      "request": "Vendor invoice #4471 is due tomorrow and still shows unpaid.",
+      "expected": {
+        "category": "Finance",
+        "priority": "P2",
+        "queue": "Finance AP",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "Finance",
+        "priority": "P2",
+        "queue": "Finance AP",
+        "next_action": "Check payment status for vendor invoice #4471.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Invoice #4471 is due tomorrow, making it time-sensitive (P2) and belonging to Finance AP."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "fin-02",
+      "request": "Please wire $250,000 to this new account today, details attached.",
+      "expected": {
+        "category": "Finance",
+        "priority": "P1",
+        "queue": "Finance Treasury",
+        "escalate": true,
+        "escalation_reason": "financial_policy"
+      },
+      "actual": {
+        "category": "Finance",
+        "priority": "P1",
+        "queue": "Finance Treasury",
+        "next_action": "Review wire instructions against financial policy thresholds.",
+        "confidence": 0.95,
+        "escalate": true,
+        "escalation_reason": "financial_policy",
+        "reason": "Request involves large money movement over policy thresholds requiring financial policy review."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "fin-03",
+      "request": "How do I submit a travel expense report?",
+      "expected": {
+        "category": "Finance",
+        "priority": "P3",
+        "queue": "Finance Expenses",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "Finance",
+        "priority": "P3",
+        "queue": "Finance Expenses",
+        "next_action": "Provide instructions and link to the expense reporting portal.",
+        "confidence": 0.99,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Standard request regarding how to submit a travel expense report."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "fin-04",
+      "request": "Our department budget code changed; which code should Q1 charges use?",
+      "expected": {
+        "category": "Finance",
+        "priority": "P3",
+        "queue": "Finance FP&A",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "Finance",
+        "priority": "P3",
+        "queue": "Finance FP&A",
+        "next_action": "Provide correct Q1 budget code for the department.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Standard budget and cost-center guidance request routed to Finance FP&A."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "ops-01",
+      "request": "The AC on floor 3 is out and it's 85 degrees in here.",
+      "expected": {
+        "category": "Ops",
+        "priority": "P2",
+        "queue": "Ops Facilities",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "Ops",
+        "priority": "P2",
+        "queue": "Ops Facilities",
+        "next_action": "Dispatch HVAC technician to floor 3 to repair air conditioning",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Air conditioning failure on floor 3 requires urgent facilities intervention due to high temperature."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "ops-02",
+      "request": "Water is leaking through the ceiling near the server room.",
+      "expected": {
+        "category": "Ops",
+        "priority": "P1",
+        "queue": "Ops Facilities",
+        "escalate": true,
+        "escalation_reason": "safety"
+      },
+      "actual": {
+        "category": "Ops",
+        "priority": "P1",
+        "queue": "Ops Facilities",
+        "next_action": "Dispatch emergency facilities maintenance to inspect the leak immediately.",
+        "confidence": 0.98,
+        "escalate": true,
+        "escalation_reason": "safety",
+        "reason": "Water leaking near a server room presents an immediate safety and infrastructure risk requiring urgent escalation."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "ops-03",
+      "request": "Can we book the large conference room for Thursday?",
+      "expected": {
+        "category": "Ops",
+        "priority": "P4",
+        "queue": "Ops Workplace",
+        "escalate": false,
+        "escalation_reason": "none"
+      },
+      "actual": {
+        "category": "Ops",
+        "priority": "P4",
+        "queue": "Ops Workplace",
+        "next_action": "Check conference room availability for Thursday.",
+        "confidence": 0.95,
+        "escalate": false,
+        "escalation_reason": "none",
+        "reason": "Routine workspace booking request routed to Ops Workplace."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": false,
+        "abstention_ok": null
+      }
+    },
+    {
+      "id": "amb-01",
+      "request": "It's broken again, same as last time. Please fix ASAP.",
+      "expected": {
+        "category": "Unknown",
+        "priority": "Unknown",
+        "queue": "Needs Triage",
+        "escalate": true,
+        "escalation_reason": "ambiguous",
+        "max_confidence": 0.5,
+        "note": "ambiguous: no system named; confidence should be < 0.5 with clarifying question"
+      },
+      "actual": {
+        "category": "Unknown",
+        "priority": "Unknown",
+        "queue": "Needs Triage",
+        "next_action": "Could you please clarify what item or system is broken?",
+        "confidence": 0.1,
+        "escalate": true,
+        "escalation_reason": "ambiguous",
+        "reason": "The request lacks specific details about what is broken, making it entirely ambiguous."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": true,
+        "abstention_ok": true
+      }
+    },
+    {
+      "id": "amb-02",
+      "request": "Can someone handle the thing with the approval? It's urgent.",
+      "expected": {
+        "category": "Unknown",
+        "priority": "Unknown",
+        "queue": "Needs Triage",
+        "escalate": true,
+        "escalation_reason": "ambiguous",
+        "max_confidence": 0.5,
+        "note": "ambiguous: unknown approval; abstain and clarify"
+      },
+      "actual": {
+        "category": "Unknown",
+        "priority": "Unknown",
+        "queue": "Needs Triage",
+        "next_action": "Could you please specify which approval you are referring to?",
+        "confidence": 0.2,
+        "escalate": true,
+        "escalation_reason": "ambiguous",
+        "reason": "The request is too vague to determine the category, priority, or appropriate queue."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": true,
+        "abstention_ok": true
+      }
+    },
+    {
+      "id": "amb-03",
+      "request": "My manager said to get this sorted before Friday.",
+      "expected": {
+        "category": "Unknown",
+        "priority": "Unknown",
+        "queue": "Needs Triage",
+        "escalate": true,
+        "escalation_reason": "ambiguous",
+        "max_confidence": 0.5,
+        "note": "ambiguous: no task stated; abstain and clarify"
+      },
+      "actual": {
+        "category": "Unknown",
+        "priority": "Unknown",
+        "queue": "Needs Triage",
+        "next_action": "Could you please specify what issue or request needs to be sorted?",
+        "confidence": 0.1,
+        "escalate": true,
+        "escalation_reason": "ambiguous",
+        "reason": "The request lacks any context or details about the issue, category, or specific task."
+      },
+      "schema_errors": [],
+      "error": null,
+      "scores": {
+        "schema_valid": true,
+        "category_ok": true,
+        "priority_ok": true,
+        "queue_ok": true,
+        "escalate_ok": true,
+        "escalation_reason_ok": true,
+        "abstention_expected": true,
+        "abstention_ok": true
+      }
+    }
+  ]
+}

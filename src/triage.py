@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -12,7 +13,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PROMPT_PATH = REPO_ROOT / "prompts" / "triage-v1.md"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 CATEGORIES = ["IT", "HR", "Finance", "Ops", "Unknown"]
@@ -161,9 +162,15 @@ def call_gemini(
     prompt: str,
     api_key: str,
     model: str = DEFAULT_MODEL,
-    timeout: int = 30,
+    timeout: int = 60,
+    max_attempts: int = 4,
 ) -> dict[str, Any]:
-    """Call Gemini generateContent REST API with structured JSON output."""
+    """Call Gemini generateContent REST API with structured JSON output.
+
+    Retries transient capacity/network failures (HTTP 500/502/503/504,
+    timeouts) with backoff. Quota errors (HTTP 429) are not retried:
+    retrying cannot restore an exhausted daily quota.
+    """
     url = f"{GEMINI_API_BASE}/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -173,24 +180,45 @@ def call_gemini(
             "responseSchema": RESPONSE_SCHEMA,
         },
     }
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        },
-        method="POST",
-    )
+    body = json.dumps(payload).encode("utf-8")
+    backoff_seconds = [5, 15, 30]
+    raw_body = ""
 
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw_body = resp.read().decode("utf-8")
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(f"Gemini HTTP {exc.code}: {detail}") from None
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Gemini network error: {exc.reason}") from None
+    for attempt in range(1, max_attempts + 1):
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw_body = resp.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            if exc.code not in (500, 502, 503, 504) or attempt == max_attempts:
+                raise RuntimeError(f"Gemini HTTP {exc.code}: {detail}") from None
+            wait = backoff_seconds[min(attempt - 1, len(backoff_seconds) - 1)]
+            print(
+                f"  Gemini HTTP {exc.code} (attempt {attempt}/{max_attempts}); retrying in {wait}s...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(wait)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if attempt == max_attempts:
+                raise RuntimeError(f"Gemini network error after {max_attempts} attempts: {exc}") from None
+            wait = backoff_seconds[min(attempt - 1, len(backoff_seconds) - 1)]
+            print(
+                f"  Gemini network error (attempt {attempt}/{max_attempts}): {exc}; retrying in {wait}s...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(wait)
 
     envelope = json.loads(raw_body)
     try:

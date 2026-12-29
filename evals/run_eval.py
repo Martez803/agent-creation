@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -91,8 +92,12 @@ def summarize_scores(results: list[dict[str, Any]]) -> dict[str, Any]:
     amb_ok = sum(1 for r in amb_cases if r["scores"]["abstention_ok"])
     amb_rate = amb_ok / len(amb_cases) if amb_cases else 0.0
 
+    error_cases = sum(1 for r in results if r.get("error"))
+
     return {
         "total_cases": total,
+        "completed_cases": total - error_cases,
+        "error_cases": error_cases,
         "schema_valid_rate": round(rate("schema_valid"), 4),
         "category_accuracy": round(rate("category_ok"), 4),
         "queue_accuracy": round(rate("queue_ok"), 4),
@@ -114,6 +119,9 @@ def format_pct(val: float) -> str:
 def print_report(summary: dict[str, Any], results: list[dict[str, Any]], label: str) -> None:
     print(f"\n=== Eval Report: {label} ===")
     print(f"Cases:                 {summary['total_cases']}")
+    print(f"Completed / errors:    {summary.get('completed_cases', summary['total_cases'])} / {summary.get('error_cases', 0)}")
+    if summary.get("error_cases"):
+        print("WARNING: error cases are infrastructure failures, not model answers; scores below are not a clean baseline.")
     print(f"Schema valid:          {format_pct(summary['schema_valid_rate'])}")
     print(f"Category accuracy:     {format_pct(summary['category_accuracy'])}")
     print(f"Queue accuracy:        {format_pct(summary['queue_accuracy'])}")
@@ -218,7 +226,7 @@ def run_dry_run(prompt_path: Path, cases_path: Path, model_override: str | None)
     return 1 if invalid_cases else 0
 
 
-def run_live(prompt_path: Path, cases_path: Path, model_override: str | None) -> int:
+def run_live(prompt_path: Path, cases_path: Path, model_override: str | None, delay_seconds: float = 4.0) -> int:
     api_key, model = triage.get_api_config(model_override)
     if not api_key:
         print(
@@ -256,9 +264,15 @@ def run_live(prompt_path: Path, cases_path: Path, model_override: str | None) ->
                 "scores": scores,
             }
         )
+        # Pace requests to stay under free-tier per-minute limits
+        # (Flash-Lite free tier is about 15 requests/minute).
+        if delay_seconds > 0 and idx < len(cases):
+            time.sleep(delay_seconds)
 
     summary = summarize_scores(results)
     print_report(summary, results, label=f"{prompt_path.name} on {model}")
+    if summary["error_cases"]:
+        print("\nBaseline is NOT clean: rerun after fixing the errors above before recording scores.", file=sys.stderr)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -274,7 +288,7 @@ def run_live(prompt_path: Path, cases_path: Path, model_override: str | None) ->
     }
     out_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(f"\nSaved full results to: {out_path.relative_to(REPO_ROOT)}")
-    return 0
+    return 1 if summary["error_cases"] else 0
 
 
 def main() -> int:
@@ -283,13 +297,14 @@ def main() -> int:
     parser.add_argument("--cases", type=Path, default=DEFAULT_CASES_PATH, help="Path to eval cases JSON file")
     parser.add_argument("--model", type=str, default=None, help="Override GEMINI_MODEL")
     parser.add_argument("--dry-run", action="store_true", help="Validate prompt, cases, and scorer without API calls")
+    parser.add_argument("--delay-seconds", type=float, default=4.0, help="Pause between live cases to respect per-minute rate limits (default: 4)")
     args = parser.parse_args()
 
     prompt_path = args.prompt.resolve()
     cases_path = args.cases.resolve()
     if args.dry_run:
         return run_dry_run(prompt_path, cases_path, args.model)
-    return run_live(prompt_path, cases_path, args.model)
+    return run_live(prompt_path, cases_path, args.model, delay_seconds=args.delay_seconds)
 
 
 if __name__ == "__main__":
